@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Smart Money Manager</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+    <!-- Sidebar -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            💰 SmartMoney
+        </div>
+
+        <nav>
+            <a href="#dashboard" class="active">🏠 Dashboard</a>
+            <a href="#transactions">💳 Transactions</a>
+            <a href="#budget">📊 Budget Planner</a>
+            <a href="#savings">🎯 Savings Goals</a>
+            <a href="#analytics">📈 Analytics</a>
+            <a href="#reports">📄 Reports</a>
+        </nav>
+
+        <button id="theme-toggle">🌙 Dark Mode</button>
+
+    </aside>
+
+
+    <!-- Main Content -->
+
+    <main class="main-content">
+
+        <!-- Header -->
+
+        <header class="top-header">
+
+            <div>
+                <h1>Smart Money Manager</h1>
+                <p>Manage your finances smartly!</p>
+            </div>
+
+            <div class="profile">
+                👤 My Account
+            </div>
+
+        </header>
+
+
+        <!-- Dashboard -->
+
+        <section id="dashboard">
+
+            <h2>Financial Overview</h2>
+
+            <div class="summary">
+
+                <div class="card balance-card">
+                    <h3>Total Balance</h3>
+                    <h2 id="balance">₹0.00</h2>
+                    <p>Available Balance</p>
+                </div>
+
+                <div class="card income-card">
+                    <h3>Total Income</h3>
+                    <h2 id="total-income">₹0.00</h2>
+                    <p>Money Received</p>
+                </div>
+
+                <div class="card expense-card">
+                    <h3>Total Expenses</h3>
+                    <h2 id="total-expense">₹0.00</h2>
+                    <p>Money Spent</p>
+                </div>
+
+                <div class="card savings-card">
+                    <h3>Total Savings</h3>
+                    <h2 id="total-savings">₹0.00</h2>
+                    <p>Income - Expenses</p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Transaction Section -->
+
+        <section id="transactions" class="content-card">
+
+            <h2>Transaction Management</h2>
+
+            <form id="transaction-form">
+
+                <input type="hidden" id="edit-id">
+
+                <div class="form-grid">
+
+                    <div>
+                        <label for="description">Description</label>
+                        <input type="text" id="description"
+                            placeholder="Enter description" required>
+                    </div>
+
+                    <div>
+                        <label for="amount">Amount (₹)</label>
+                        <input type="number" id="amount"
+                            placeholder="Enter amount"
+                            min="0.01" step="any" required>
+                    </div>
+
+                    <div>
+                        <label for="type">Transaction Type</label>
+                        <select id="type" required>
+                            <option value="">Select Type</option>
+                            <option value="income">Income</option>
+                            <option value="expense">Expense</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="category">Category</label>
+                        <select id="category" required>
+                            <option value="">Select Category</option>
+                            <option value="Salary">Salary</option>
+                            <option value="Business">Business</option>
+                            <option value="Food">Food</option>
+                            <option value="Travel">Travel</option>
+                            <option value="Shopping">Shopping</option>
+                            <option value="Education">Education</option>
+                            <option value="Medical">Medical</option>
+                            <option value="Bills">Bills</option>
+                            <option value="Entertainment">Entertainment</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="date">Date</label>
+                        <input type="date" id="date" required>
+                    </div>
+
+                </div>
+
+                <button type="submit" id="submit-btn">
+                    + Add Transaction
+                </button>
+
+                <button type="button" id="cancel-edit" hidden>
+                    Cancel Edit
+                </button>
+
+            </form>
+
+            <h3>Transaction History</h3>
+
+            <div class="filter-container">
+
+                <input type="search" id="search-input"
+                    placeholder="Search transactions...">
+
+                <select id="filter-type">
+                    <option value="all">All Transactions</option>
+                    <option value="income">Income</option>
+                    <option value="expense">Expense</option>
+                </select>
+
+                <select id="filter-category">
+                    <option value="all">All Categories</option>
+                    <option value="Food">Food</option>
+                    <option value="Travel">Travel</option>
+                    <option value="Shopping">Shopping</option>
+                    <option value="Salary">Salary</option>
+                    <option value="Business">Business</option>
+                    <option value="Education">Education</option>
+                    <option value="Medical">Medical</option>
+                    <option value="Bills">Bills</option>
+                    <option value="Entertainment">Entertainment</option>
+                    <option value="Other">Other</option>
+                </select>
+
+            </div>
+
+            <div id="transaction-list"></div>
+
+        </section>
+
+
+        <!-- Budget Planner -->
+
+        <section id="budget" class="content-card">
+
+            <h2>📊 Monthly Budget Planner</h2>
+
+            <form id="budget-form">
+
+                <label for="budget-amount">Set Monthly Budget (₹)</label>
+
+                <input type="number" id="budget-amount"
+                    min="1" step="any"
+                    placeholder="Enter budget amount" required>
+
+                <button type="submit">Save Budget</button>
+
+            </form>
+
+            <div class="budget-info">
+
+                <p>Monthly Budget: <span id="budget-total">₹0</span></p>
+
+                <p>Amount Spent: <span id="budget-spent">₹0</span></p>
+
+                <p>Remaining: <span id="budget-remaining">₹0</span></p>
+
+                <div class="progress-container">
+                    <div id="budget-progress"></div>
+                </div>
+
+                <p id="budget-alert"></p>
+
+            </div>
+
+        </section>
+
+
+        <!-- Savings Goals -->
+
+        <section id="savings" class="content-card">
+
+            <h2>🎯 Savings Goal Tracker</h2>
+
+            <form id="savings-form">
+
+                <label for="goal-name">Goal Name</label>
+
+                <input type="text" id="goal-name"
+                    placeholder="Example: Buy a Laptop" required>
+
+                <label for="goal-amount">Target Amount (₹)</label>
+
+                <input type="number" id="goal-amount"
+                    min="1" step="any"
+                    placeholder="Enter target amount" required>
+
+                <label for="saved-amount">Already Saved (₹)</label>
+
+                <input type="number" id="saved-amount"
+                    min="0" step="any"
+                    value="0" required>
+
+                <button type="submit">Create Savings Goal</button>
+
+            </form>
+
+            <div id="savings-list"></div>
+
+        </section>
+
+
+        <!-- Analytics -->
+
+        <section id="analytics" class="content-card">
+
+            <h2>📈 Spending Analytics</h2>
+
+            <h3>Category-wise Expenses</h3>
+
+            <div id="category-chart"></div>
+
+            <h3>Monthly Financial Summary</h3>
+
+            <div id="monthly-summary"></div>
+
+        </section>
+
+
+        <!-- Reports -->
+
+        <section id="reports" class="content-card">
+
+            <h2>📄 Financial Reports</h2>
+
+            <p>Download your transaction records.</p>
+
+            <button id="export-btn">
+                Download CSV
+            </button>
+
+            <button id="print-btn">
+                Download / Print PDF
+            </button>
+
+        </section>
+
+
+        <!-- Financial Tips -->
+
+        <!-- Financial Tips -->
+
+<section class="content-card">
+
+    <h2>💡 Smart Money Tips</h2>
+
+    <div id="financial-tip">
+        Start tracking your expenses to improve your savings!
+    </div>
+
+    <button type="button" id="tip-btn">
+        Get Another Tip 💡
+    </button>
+
+</section>
